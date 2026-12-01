@@ -12,9 +12,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
-          pip install --upgrade pip setuptools wheel
+          pip install --upgrade pip==23.3.2 setuptools==68.2.2 wheel
           pip install buildozer cython==0.29.33
       - name: Build with Buildozer
+        env:
+          P4A_BUILD_PYTHON: /opt/hostedtoolcache/Python/3.10.22/x64/bin/python
         run: |
           yes | buildozer -v android debug
       - name: Upload APK
