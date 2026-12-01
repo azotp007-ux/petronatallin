@@ -1,0 +1,47 @@
+#:import hex kivy.utils.get_color_from_hex
+
+<AudioPlayerRoot>:
+    orientation: "vertical"
+    padding: 30
+    spacing: 20
+    canvas.before:
+        Color:
+            rgba: hex('#1E1E1E')
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    Label:
+        text: "Petronatallin"
+        font_size: '36sp'
+        bold: True
+        color: hex('#FF69B4')
+        size_hint_y: 0.15
+
+    Button:
+        text: "Выбрать трек"
+        font_size: '20sp'
+        background_normal: ''
+        background_color: hex('#333333')
+        color: hex('#FFFFFF')
+        size_hint_y: 0.15
+        on_release: root.open_file()
+
+    BoxLayout:
+        size_hint_y: 0.2
+        spacing: 20
+        Button:
+            text: "▶ Играть"
+            font_size: '20sp'
+            background_normal: ''
+            background_color: hex('#FF69B4')
+            color: hex('#FFFFFF')
+            on_release: root.play_audio()
+        Button:
+            text: "⏸ Пауза"
+            font_size: '20sp'
+            background_normal: ''
+            background_color: hex('#333333')
+            color: hex('#FFFFFF')
+            on_release: root.pause_audio()
+    Widget:
